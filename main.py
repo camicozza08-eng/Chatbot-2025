@@ -42,8 +42,7 @@ def configurar_modelo(cliente, modelo_elegido, prompt_usuario):
     return cliente.chat.completions.create(
         model = modelo_elegido,
         messages = [{"role" : "user", "content" : prompt_usuario}],
-        stream = stream_status
-    )
+        stream = stream_status)
 
 # mensajes
 def inicializar_estado():
@@ -80,17 +79,17 @@ def main():
     inicializar_estado()
     area_chat()
     promt_del_usuario = st.chat_input("Escribí tu prompt: ")
+
     if promt_del_usuario:
         actualizar_historial("user", promt_del_usuario, "🌸")
-    respuesta_del_bot = configurar_modelo(cliente_usuario, modelo_elegido_por_el_usuario, promt_del_usuario)
-
-    if respuesta_del_bot:
-        with st.chat_message("assistant"):
-            respuesta_corta = st.write_stream(generar_respuesta(respuesta_del_bot))
-    actualizar_historial("assistant", respuesta_corta, "✨")
-
-
-    st.rerun()
+        respuesta_del_bot = configurar_modelo(cliente_usuario, modelo_elegido_por_el_usuario, promt_del_usuario)
+        
+        if respuesta_del_bot:
+            with st.chat_message("assistant"):
+                respuesta_corta = st.write_stream(generar_respuesta(respuesta_del_bot))
+                actualizar_historial("assistant", respuesta_corta, "✨")
+                
+                st.rerun()
 
 if __name__ == "__main__":
     main()
