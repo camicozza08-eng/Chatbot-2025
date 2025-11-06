@@ -1,0 +1,6 @@
+[theme]
+primaryColor = "#f49cbb"  # Violeta principal
+backgroundColor = "#fccfdeff"  # Fondo clarito
+secondaryBackgroundColor = "#f07a97ff"  # Panel lateral
+textColor = "#a02035ff"  # Texto oscuro violeta
+font = "sans serif"
